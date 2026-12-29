@@ -1,5 +1,5 @@
 /* Page theme deliberately lives outside the engine's cascade layer. */
-:root,.sw-root{--sw-bg:#071b27;--sw-ink:#f7fbff;--sw-ink-soft:#bed0dc;--sw-accent:#87dbff;--sw-font-display:'Inter',sans-serif;--sw-font-body:'Inter',sans-serif}
+:root,.sw-root{--sw-bg:#071b27;--sw-ink:#f7fbff;--sw-ink-soft:#bed0dc;--sw-accent:#87dbff;--sw-font-display:'Sora','Inter',system-ui,sans-serif;--sw-font-body:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-padding-top:88px}body{background:#071b27}
 a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid #ffdc90;outline-offset:5px}
 .sw-topbar{padding:18px max(24px,env(safe-area-inset-right)) 18px max(24px,env(safe-area-inset-left));background:linear-gradient(#071b27ed,#071b2799);border-bottom:1px solid #ffffff1a;backdrop-filter:blur(16px)}
@@ -114,3 +114,44 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
 @media(prefers-reduced-motion:reduce){.pg-quote-dock{transition:none}}
 /* Phones: a live blur over a scrubbing video repaints every frame and can flicker on iOS; use a solid bar instead. */
 @media(hover:none) and (pointer:coarse),(max-width:860px){.sw-topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(#071b27f7,#071b27e0)}}
+
+
+/* Premium Power Genie typography system — Sora headlines + Inter reading text. */
+:root,.sw-root,.quote-panel{
+  font-family:var(--sw-font-body);
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.sw-copy__title,.quote-panel h2{
+  font-family:var(--sw-font-display);
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:1.04;
+  text-wrap:balance;
+}
+.sw-copy__eyebrow,.quote-panel__eyebrow{
+  font-family:var(--sw-font-display);
+  font-weight:700;
+  letter-spacing:.17em;
+}
+.sw-copy__body,.quote-panel p,.rep-card__intro,.rep-card__why li{
+  font-family:var(--sw-font-body);
+  line-height:1.68;
+  letter-spacing:-.012em;
+}
+.sw-nav__item,.sw-topcta,.sw-btn,.pg-quote-dock,.rep-card__contact a{
+  font-family:var(--sw-font-body);
+  font-weight:600;
+  letter-spacing:-.015em;
+}
+.quote-panel h2{font-size:clamp(2rem,4vw,3.2rem)}
+.quote-panel__eyebrow{font-size:.76rem}
+.rep-card__name{font-family:var(--sw-font-display);font-weight:700;letter-spacing:-.035em}
+@media(max-width:860px){
+  .sw-root:not(.sw-reading) .sw-copy__title{font-size:clamp(2rem,8vw,3.25rem);line-height:1.06;letter-spacing:-.05em}
+  .sw-root:not(.sw-reading) .sw-copy__body{line-height:1.62;letter-spacing:-.01em}
+  .sw-reading .sw-copy__title{letter-spacing:-.05em;line-height:1.04}
+  .sw-reading .sw-copy__body{font-size:1.02rem;line-height:1.7}
+}
